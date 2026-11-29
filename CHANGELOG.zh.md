@@ -10,6 +10,27 @@
 
 條目來自 git 歷史、標籤，以及 [GitHub Releases](https://github.com/yanshekki/Grok-Cli-to-OpenAI-compatible/releases)。`package.json` 有過、但未曾發佈到 npm 的版本會註明。npm 日期是登錄庫發佈時間（香港時間，UTC+8）。沒有把 commit 說明改寫成 commit 本身沒有的說法。
 
+## [1.7.12] - 2026-11-29
+
+### 修正
+
+- 佇列 worker 停止時排空進行中的工作，捕捉 `runJob` 拒絕，並吞掉 Prisma `$disconnect` 之後的寫入，避免測試 teardown 變成未處理拒絕。由 Omni 1.0.9 共用核心移植（OTP 登入、Admin、佇列、API 金鑰、DDoS）。本 repo 沒有 llama 專用路徑；單元測試覆蓋空閒 `drain()`。
+
+### 安全
+
+- Admin 內嵌的 DOMPurify 由 **3.4.18** 升到 **3.5.0**（`public/admin/vendor/purify.min.js`，官方 3.5.0 minified build；`public/admin/index.html` 版本註解）。安全版本；不會再有 3.4.x。修 GHSA-hrxw-jjj6-2g2j（低）：巢狀標籤可在消毒輸出再解析時重組 `SAFE_FOR_TEMPLATES` 表達式。3.5.0 亦加固 DOM 輸入的 template 繞過、`IN_PLACE` 失敗即關閉／hook 情況、custom-element 命名空間檢查，以及 hook config 隔離。對話 markdown 仍用 **字串** 輸入與 `USE_PROFILES: { html: true }` 消毒（不是 `SAFE_FOR_TEMPLATES`、不是 `IN_PLACE`，沒有 hook／custom-element handling）。測試套件核對 3.5.0 檔頭與 Admin 呼叫點。對此內嵌檔做過一次性 jsdom 檢查：html profile 會去掉 `<script>`／`onerror`；`SAFE_FOR_TEMPLATES` 巢狀 `<form>` 再解析後沒有 `{{` 文字節點。happy-dom 15（測試 DOM，HOLD）無法承載 sanitizer。沒有跳到 DOMPurify 4／`isomorphic-dompurify` 4。
+
+### 依賴升級
+
+- `typescript-eslint` 8.73.0 → **8.74.0**（對應的 `@typescript-eslint/*` 一併更新）。plugin：`adjacent-overload-signatures` 的 `ignoreAccessors` 選項；修正 `no-implied-eval`、`no-unsafe-enum-assignment`、`consistent-generic-constructors`、`no-deprecated`、`array-type` autofix；parser 在 automatic JSX runtime 偵測 `jsxPragma`。8.73.0 的 `no-unsafe-class-instance-assignment` 仍不在本 repo 非 type-checked 的 `recommended`。沒有採用 canary `8.74.1-alpha.*`。
+- lockfile `@types/node` 22.20.5 → **22.20.7**（留在 22.x；不跳到 24/26）。
+- `package.json` 下限對齊 lockfile 已有版本：`dotenv` `^16.6.1`、`express-rate-limit` `^7.5.1`、`helmet` `^8.3.0`、`pino` `^9.14.0`、`pino-http` `^10.5.0`、`@types/express` `^4.17.25`。實際解析版本沒有變：Vite **6.4.6**、qs override **6.17.1**、body-parser override **1.20.9**、multer **2.5.0**、express **4.22.3**、prisma／`@prisma/client` **6.19.3**。
+
+### 內部／CI
+
+- 本機 Grok Build 檢查：`grok update --check --json` 回報 `currentVersion` 1.0.70、`latestVersion` 1.0.92、`updateAvailable` true、channel stable。官方 [x.ai/changelog/build](https://x.ai/changelog/build) 列 Latest **v1.0.92** · 2026-11-19。1.0.91：`-p` 之後可以放 flags，多餘的字會併入 prompt；單獨的 `-p` 讀 stdin。本 gateway 已是 `-p <prompt>` 然後 flags（`--output-format`、`--cwd`、`--no-auto-update` 等），或改用 `--prompt-file`／`--prompt-json`；沒有用單獨的 `-p`。本機沒有安裝 1.0.92。`grok <flag> --version` 仍接受 `--no-auto-update`、`--no-ask-user`、`--no-memory`、`--experimental-memory`、`--verbatim`、`--disable-web-search`、`--no-subagents`、`--no-plan`、`--resume`。`--best-of-n` 同 `--check` 仍是未預期參數。`sessions delete` 與 `inspect --json` 仍在 `--help`。沒有做 gateway 對 1.0.70 或 1.0.92 的行為煙測：未有數據。
+- 生產環境 Node 下限不變：**≥22.23.5／≥24.22.3／≥26.13.1**（截至 2026-11-29，nodejs.org 這三條線最新仍是這些版本；2026-11-11 之後沒有更新的 22/24/26 安全版本）。`engines` 仍是 `>=20`。CI 仍用 Node 22 並設 `check-latest: true`；發佈工作流程仍用 Node 24。`actions/checkout@v7`／`actions/setup-node@v7` 最新標籤仍是 v7.0.1／v7.1.0；沒有 major bump。
+
 ## [1.7.11] - 2026-11-22
 
 ### 依賴升級

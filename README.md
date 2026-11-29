@@ -81,7 +81,7 @@ Client (OpenAI SDK / curl / Open WebUI)
 ### 1. Prerequisites
 
 - **Node.js** ≥ 20 (`engines`). Production: **22.23.5+**, **24.22.3+**, or **26.13.1+** (CVE-2026-123863, CVE-2026-123864, and siblings). Node 20 is EOL.
-- **Grok CLI** (Grok Build **1.0+**) installed and logged in. On 2026-11-22, `grok update --check` reported installed **1.0.70** and `latestVersion` **1.0.92**. Official [x.ai/changelog/build](https://x.ai/changelog/build) lists Latest **v1.0.89** (2026-11-17). Notes files through 1.0.93 exist (including 1.0.92 dated 2026-11-19). Deep compatibility of this gateway against those CLIs was not smoke-tested (未有數據).
+- **Grok CLI** (Grok Build **1.0+**) installed and logged in. On 2026-11-29, `grok update --check` reported installed **1.0.70** and `latestVersion` **1.0.92**. Official [x.ai/changelog/build](https://x.ai/changelog/build) lists Latest **v1.0.92** (2026-11-19). Deep compatibility of this gateway against those CLIs was not smoke-tested (未有數據).
 
 ```bash
 curl -fsSL https://x.ai/cli/install.sh | bash
@@ -802,6 +802,25 @@ The changelog rule and the full steps are in [CONTRIBUTING.md](./CONTRIBUTING.md
 
 Only the latest three versions are listed here. Older releases are in [CHANGELOG.md](./CHANGELOG.md).
 
+### 1.7.12 — 2026-11-29
+
+#### Fixes
+
+- Drain in-flight chat-queue jobs when the worker stops, catch `runJob` rejection, and swallow Prisma writes after `$disconnect`. Ported from Omni 1.0.9 shared-core (OTP, admin, queue, API keys, DDoS).
+
+#### Security
+
+- Vendor Admin DOMPurify **3.4.18 → 3.5.0** (GHSA-hrxw-jjj6-2g2j Low; no further 3.4.x). Chat markdown still uses string input and `USE_PROFILES: { html: true }`. Did not jump to DOMPurify 4.
+
+#### Dependency upgrades
+
+- `typescript-eslint` 8.73.0 → **8.74.0** (matching `@typescript-eslint/*`). `no-unsafe-class-instance-assignment` is still not in this repo’s `recommended`.
+- Lockfile `@types/node` 22.20.5 → **22.20.7** (22.x only). Package.json floors: `dotenv` `^16.6.1`, `express-rate-limit` `^7.5.1`, `helmet` `^8.3.0`, `pino` `^9.14.0`, `pino-http` `^10.5.0`, `@types/express` `^4.17.25`.
+
+#### Internal/CI
+
+- Grok Build installed `1.0.70`. `grok update --check` reports latestVersion `1.0.92`; official [x.ai/changelog/build](https://x.ai/changelog/build) lists Latest **v1.0.92**. 1.0.91 `-p` flags-after / bare-stdin does not require a gateway arg-order change (already `-p <prompt>` then flags, or `--prompt-file` / `--prompt-json`). 1.0.92 was not installed. Deep behavioral compatibility was not smoke-tested: 未有數據.
+
 ### 1.7.11 — 2026-11-22
 
 #### Dependency upgrades
@@ -828,20 +847,6 @@ Only the latest three versions are listed here. Older releases are in [CHANGELOG
 
 - CI stays on Node 22 with `check-latest: true`; comment tracks `>=22.23.5`. Release workflow stays on Node 24.
 - Grok Build installed `1.0.70`. `grok update --check` reports latestVersion `1.0.77`; official [x.ai/changelog/build](https://x.ai/changelog/build) now lists Latest **v1.0.77**. Notes files through 1.0.87 (including 1.0.85 dated 2026-11-13) are not the live stable. 1.0.77 was not installed. Deep behavioral compatibility was not smoke-tested: 未有數據.
-
-### 1.7.9 — 2026-11-08
-
-#### Security
-
-- Raise the transitive `qs` override **6.16.2 → 6.17.1** (express and body-parser still declare `~6.16.0`). 6.16.2 is already OSV-clean for GHSA-6pq8-jhm2-2vcw and GHSA-w4cr-vjpx-p82q. 6.17.1 is current 6.x hygiene plus qs changelog parse hardening.
-
-#### Dependency upgrades
-
-- Package.json floors raised to locked versions: `cors` `^2.8.6`, `@types/cors` `^2.8.19`. Resolved versions unchanged.
-
-#### Internal/CI
-
-- Grok Build installed `1.0.70`. `grok update --check` reports latestVersion `1.0.77`; official [x.ai/changelog/build](https://x.ai/changelog/build) still lists Latest **v1.0.70**. 1.0.77 was not installed. Deep behavioral compatibility was not smoke-tested: 未有數據.
 
 [Full changelog](./CHANGELOG.md)
 
