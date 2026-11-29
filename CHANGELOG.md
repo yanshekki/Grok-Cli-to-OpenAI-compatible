@@ -10,6 +10,27 @@ Categories: **New features**, **Improvements**, **Fixes**, **Security**, **Depen
 
 Entries come from git history, tags, and [GitHub Releases](https://github.com/yanshekki/Grok-Cli-to-OpenAI-compatible/releases). A version that appears in `package.json` history but was never published to npm is marked. npm dates are the registry publish time in Hong Kong (UTC+8). Commit subjects are not rewritten into claims the commits do not make.
 
+## [1.7.12] - 2026-11-29
+
+### Fixes
+
+- Drain in-flight chat-queue jobs when the worker stops, catch `runJob` rejection, and swallow Prisma writes after `$disconnect`, so test teardown does not become an unhandled rejection. Ported from Omni 1.0.9 shared-core (OTP login, admin panel, queue, API keys, DDoS). No llama-only path in this repo; unit test covers idle `drain()`.
+
+### Security
+
+- Vendor Admin DOMPurify **3.4.18 → 3.5.0** (`public/admin/vendor/purify.min.js`, official minified 3.5.0 build; `public/admin/index.html` version comment). Security release; no further 3.4.x. Fixes GHSA-hrxw-jjj6-2g2j (Low): nested tags could reassemble `SAFE_FOR_TEMPLATES` expressions when sanitized output is reparsed. 3.5.0 also hardens DOM-input template bypasses, `IN_PLACE` fail-closed / hook cases, custom-element namespace checks, and hook config isolation. Chat markdown still sanitizes **string** input with `USE_PROFILES: { html: true }` (not `SAFE_FOR_TEMPLATES`, not `IN_PLACE`, no hooks / custom-element handling). Suite asserts the 3.5.0 file header and the Admin call-site. One-off jsdom check of this vendored file: html profile strips `<script>` / `onerror`; `SAFE_FOR_TEMPLATES` nested-`<form>` reparse leaves no `{{` text node. happy-dom 15 (test DOM, HOLD) cannot host the sanitizer. Did not jump to DOMPurify 4 / `isomorphic-dompurify` 4.
+
+### Dependency upgrades
+
+- `typescript-eslint` 8.73.0 → **8.74.0** (matching `@typescript-eslint/*`). Plugin: `adjacent-overload-signatures` `ignoreAccessors` option; fixes for `no-implied-eval`, `no-unsafe-enum-assignment`, `consistent-generic-constructors`, `no-deprecated`, `array-type` autofix; parser `jsxPragma` for the automatic JSX runtime. `no-unsafe-class-instance-assignment` (8.73.0) is still not in this repo’s non-type-checked `recommended` set. Canary `8.74.1-alpha.*` not taken.
+- Lockfile `@types/node` 22.20.5 → **22.20.7** (stay on 22.x; do not jump to 24/26).
+- Raise package.json floors to versions already in the lockfile: `dotenv` `^16.6.1`, `express-rate-limit` `^7.5.1`, `helmet` `^8.3.0`, `pino` `^9.14.0`, `pino-http` `^10.5.0`, `@types/express` `^4.17.25`. Resolved versions unchanged: Vite **6.4.6**, qs override **6.17.1**, body-parser override **1.20.9**, multer **2.5.0**, express **4.22.3**, prisma / `@prisma/client` **6.19.3**.
+
+### Internal/CI
+
+- Grok Build check on this machine: `grok update --check --json` reported `currentVersion` 1.0.70, `latestVersion` 1.0.92, `updateAvailable` true, channel stable. Official [x.ai/changelog/build](https://x.ai/changelog/build) lists Latest **v1.0.92** · Nov 19, 2026. 1.0.91: `-p` now accepts flags after it and joins extra words into the prompt; bare `-p` reads stdin. This gateway already emits `-p <prompt>` then flags (`--output-format`, `--cwd`, `--no-auto-update`, …), or `--prompt-file` / `--prompt-json` instead of `-p`; it does not use bare `-p`. 1.0.92 was not installed. `grok <flag> --version` still accepts `--no-auto-update`, `--no-ask-user`, `--no-memory`, `--experimental-memory`, `--verbatim`, `--disable-web-search`, `--no-subagents`, `--no-plan`, and `--resume`. `--best-of-n` and `--check` are still unexpected arguments. `sessions delete` and `inspect --json` are still in `--help`. Deep behavioral compatibility of the gateway against 1.0.70 or 1.0.92 was not smoke-tested: 未有數據.
+- Production Node floor unchanged: **≥22.23.5 / ≥24.22.3 / ≥26.13.1** (nodejs.org latest on those lines as of 2026-11-29; no newer 22/24/26 security release after 2026-11-11). `engines` stays `>=20`. CI stays Node 22 + `check-latest: true`; release workflow stays Node 24. `actions/checkout@v7` / `actions/setup-node@v7` latest tags still v7.0.1 / v7.1.0; no major bump.
+
 ## [1.7.11] - 2026-11-22
 
 ### Dependency upgrades

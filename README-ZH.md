@@ -79,7 +79,7 @@ Client (OpenAI SDK / curl / Open WebUI)
 ### 1. 前置要求
 
 - **Node.js** ≥ 20（`engines`）。生產環境：**22.23.5+**、**24.22.3+** 或 **26.13.1+**（CVE-2026-123863、CVE-2026-123864 及同批）。Node 20 已 EOL。
-- **Grok CLI**（Grok Build **1.0+**）已安裝並登入。2026-11-22 的 `grok update --check` 回報已安裝 **1.0.70**，`latestVersion` **1.0.92**。官方 [x.ai/changelog/build](https://x.ai/changelog/build) 列 Latest **v1.0.89**（2026-11-17）。notes 檔去到 1.0.93（包括日期為 2026-11-19 的 1.0.92）。本 gateway 對這些 CLI 的行為相容沒有做煙測（未有數據）。
+- **Grok CLI**（Grok Build **1.0+**）已安裝並登入。2026-11-29 的 `grok update --check` 回報已安裝 **1.0.70**，`latestVersion` **1.0.92**。官方 [x.ai/changelog/build](https://x.ai/changelog/build) 列 Latest **v1.0.92**（2026-11-19）。本 gateway 對這些 CLI 的行為相容沒有做煙測（未有數據）。
 
 ```bash
 curl -fsSL https://x.ai/cli/install.sh | bash
@@ -739,6 +739,25 @@ gctoac setup|start|status|stop|doctor|logs|update
 
 這裡只列最近三個版本。較舊的版本在 [CHANGELOG.zh.md](./CHANGELOG.zh.md)。
 
+### 1.7.12 — 2026-11-29
+
+#### 修正
+
+- 佇列 worker 停止時排空進行中的工作，捕捉 `runJob` 拒絕，並吞掉 Prisma `$disconnect` 之後的寫入。由 Omni 1.0.9 共用核心移植（OTP、Admin、佇列、API 金鑰、DDoS）。
+
+#### 安全
+
+- Admin 內嵌的 DOMPurify 由 **3.4.18** 升到 **3.5.0**（GHSA-hrxw-jjj6-2g2j 低；不會再有 3.4.x）。對話 markdown 仍用字串輸入與 `USE_PROFILES: { html: true }`。沒有跳到 DOMPurify 4。
+
+#### 依賴升級
+
+- `typescript-eslint` 8.73.0 → **8.74.0**（對應的 `@typescript-eslint/*` 一併更新）。`no-unsafe-class-instance-assignment` 仍不在本 repo 的 `recommended`。
+- lockfile `@types/node` 22.20.5 → **22.20.7**（只留 22.x）。`package.json` 下限：`dotenv` `^16.6.1`、`express-rate-limit` `^7.5.1`、`helmet` `^8.3.0`、`pino` `^9.14.0`、`pino-http` `^10.5.0`、`@types/express` `^4.17.25`。
+
+#### 內部／CI
+
+- Grok Build 已安裝 **1.0.70**。`grok update --check` 回報 `latestVersion` **1.0.92**；官方 [x.ai/changelog/build](https://x.ai/changelog/build) 列 Latest **v1.0.92**。1.0.91 的 `-p`（flags 在後／單獨讀 stdin）不需要改 gateway 參數順序（已是 `-p <prompt>` 然後 flags，或 `--prompt-file`／`--prompt-json`）。本機沒有安裝 1.0.92。沒有做行為煙測：未有數據。
+
 ### 1.7.11 — 2026-11-22
 
 #### 依賴升級
@@ -765,20 +784,6 @@ gctoac setup|start|status|stop|doctor|logs|update
 
 - CI 仍用 Node 22 並設 `check-latest: true`；註解改為 `>=22.23.5`。發佈工作流程仍用 Node 24。
 - Grok Build 已安裝 **1.0.70**。`grok update --check` 回報 `latestVersion` **1.0.77**；官方 [x.ai/changelog/build](https://x.ai/changelog/build) 現列 Latest **v1.0.77**。notes 檔去到 1.0.87（包括日期為 2026-11-13 的 1.0.85），但不是 live stable。本機沒有安裝 1.0.77。沒有做行為煙測：未有數據。
-
-### 1.7.9 — 2026-11-08
-
-#### 安全
-
-- 把傳遞依賴 `qs` 的 `overrides` 由 **6.16.2** 升到 **6.17.1**（express 與 body-parser 仍宣告 `~6.16.0`）。6.16.2 對 GHSA-6pq8-jhm2-2vcw 同 GHSA-w4cr-vjpx-p82q 已是 OSV 乾淨。6.17.1 是目前 6.x 衛生升級，並含 qs changelog 的 parse 加固。
-
-#### 依賴升級
-
-- `package.json` 下限對齊 lockfile 已有版本：`cors` `^2.8.6`、`@types/cors` `^2.8.19`。實際解析版本沒有變。
-
-#### 內部／CI
-
-- Grok Build 已安裝 **1.0.70**。`grok update --check` 回報 `latestVersion` **1.0.77**；官方 [x.ai/changelog/build](https://x.ai/changelog/build) 仍列 Latest **v1.0.70**。本機沒有安裝 1.0.77。沒有做行為煙測：未有數據。
 
 [完整更新日誌](./CHANGELOG.zh.md)
 
