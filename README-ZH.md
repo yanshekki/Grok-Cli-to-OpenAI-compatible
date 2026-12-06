@@ -79,7 +79,7 @@ Client (OpenAI SDK / curl / Open WebUI)
 ### 1. 前置要求
 
 - **Node.js** ≥ 20（`engines`）。生產環境：**22.23.5+**、**24.22.3+** 或 **26.13.1+**（CVE-2026-123863、CVE-2026-123864 及同批）。Node 20 已 EOL。
-- **Grok CLI**（Grok Build **1.0+**）已安裝並登入。2026-11-29 的 `grok update --check` 回報已安裝 **1.0.70**，`latestVersion` **1.0.92**。官方 [x.ai/changelog/build](https://x.ai/changelog/build) 列 Latest **v1.0.92**（2026-11-19）。本 gateway 對這些 CLI 的行為相容沒有做煙測（未有數據）。
+- **Grok CLI**（Grok Build **1.0+**）已安裝並登入。2026-12-06 的 `grok update --check` 回報已安裝 **1.0.70**，`latestVersion` **1.0.104**（stable channel）。官方 [x.ai/changelog/build](https://x.ai/changelog/build) 列 Latest **2.0.9**（2026-12-03），屬 major／unified-channel 變更。本 gateway 仍對準 Grok Build **1.0**。沒有安裝 2.0。本 gateway 對這些 CLI 的行為相容沒有做煙測（未有數據）。
 
 ```bash
 curl -fsSL https://x.ai/cli/install.sh | bash
@@ -739,6 +739,18 @@ gctoac setup|start|status|stop|doctor|logs|update
 
 這裡只列最近三個版本。較舊的版本在 [CHANGELOG.zh.md](./CHANGELOG.zh.md)。
 
+### 1.7.13 — 2026-12-06
+
+#### 安全
+
+- 鎖定傳遞依賴 `cross-spawn` **7.0.6 → 7.1.2**（GHSA-ghv9-86vm-4v8m、GHSA-m6qr-m48x-3xhh、GHSA-w3gc-668g-rf8f；Windows 命令注入）。沒有跳 execa（HOLD 5.1.1）。
+- Admin 內嵌的 DOMPurify 由 **3.5.0** 升到 **3.5.1**（bugfix／加固；不是新的 GHSA）。對話 markdown 仍用字串輸入與 `USE_PROFILES: { html: true }`。沒有跳到 DOMPurify 4。
+
+#### 內部／CI
+
+- Grok Build 已安裝 **1.0.70**。`grok update --check` 回報 `latestVersion` **1.0.104**（stable）。官方 [x.ai/changelog/build](https://x.ai/changelog/build) 列 Latest **2.0.9**（2026-12-03），屬 major／unified-channel 變更。notes 檔去到 2.0.14 與 1.0.105。沒有安裝 2.0。本 gateway 仍對準 1.0（`streaming-json`，不是 2.0 的 `stream-json`）。沒有做行為煙測：未有數據。
+- 生產環境 Node 下限不變：**≥22.23.5／≥24.22.3／≥26.13.1**。截至 2026-12-06 目前版本是 22.23.5、24.23.0、26.14.0（24／26 目前版本不是安全版）。`engines` 仍是 `>=20`。
+
 ### 1.7.12 — 2026-11-29
 
 #### 修正
@@ -767,23 +779,6 @@ gctoac setup|start|status|stop|doctor|logs|update
 #### 內部／CI
 
 - Grok Build 已安裝 **1.0.70**。`grok update --check` 回報 `latestVersion` **1.0.92**；官方 [x.ai/changelog/build](https://x.ai/changelog/build) 列 Latest **v1.0.89**。notes 檔去到 1.0.93（包括日期為 2026-11-19 的 1.0.92）。本機沒有安裝 1.0.92。沒有做行為煙測：未有數據。
-
-### 1.7.10 — 2026-11-15
-
-#### 安全
-
-- 鎖定的 Vite 由 **6.4.5** 升到 **6.4.6**（GHSA-p4f5-76q4-ffq7，Critical；Vite **開發伺服器**對外暴露時的 RCE）。生產環境 Admin 是建置後的靜態 bundle；`dev:admin` 仍需這次修補。
-- Admin 內嵌的 DOMPurify 由 **3.4.17** 升到 **3.4.18**（官方 3.4.18 minified）。3.4.17 落在 GHSA-qm7q-q8h9-jg8q（中等，`SAFE_FOR_TEMPLATES` 再解析繞過）範圍內，並修 hook allow-list 外洩。對話 markdown 仍用 `USE_PROFILES: { html: true }`。
-- 生產環境 Node：**22.23.5+**、**24.22.3+** 或 **26.13.1+**（2026-11-11 Node 安全更新，CVE-2026-123863、CVE-2026-123864 及同批）。`engines` 仍是 `>=20`。
-
-#### 依賴升級
-
-- `typescript-eslint` 8.72.1 → **8.72.2**（對應的 `@typescript-eslint/*` 一併更新）。只含 plugin 修正。
-
-#### 內部／CI
-
-- CI 仍用 Node 22 並設 `check-latest: true`；註解改為 `>=22.23.5`。發佈工作流程仍用 Node 24。
-- Grok Build 已安裝 **1.0.70**。`grok update --check` 回報 `latestVersion` **1.0.77**；官方 [x.ai/changelog/build](https://x.ai/changelog/build) 現列 Latest **v1.0.77**。notes 檔去到 1.0.87（包括日期為 2026-11-13 的 1.0.85），但不是 live stable。本機沒有安裝 1.0.77。沒有做行為煙測：未有數據。
 
 [完整更新日誌](./CHANGELOG.zh.md)
 

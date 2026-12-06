@@ -81,7 +81,7 @@ Client (OpenAI SDK / curl / Open WebUI)
 ### 1. Prerequisites
 
 - **Node.js** ≥ 20 (`engines`). Production: **22.23.5+**, **24.22.3+**, or **26.13.1+** (CVE-2026-123863, CVE-2026-123864, and siblings). Node 20 is EOL.
-- **Grok CLI** (Grok Build **1.0+**) installed and logged in. On 2026-11-29, `grok update --check` reported installed **1.0.70** and `latestVersion` **1.0.92**. Official [x.ai/changelog/build](https://x.ai/changelog/build) lists Latest **v1.0.92** (2026-11-19). Deep compatibility of this gateway against those CLIs was not smoke-tested (未有數據).
+- **Grok CLI** (Grok Build **1.0+**) installed and logged in. On 2026-12-06, `grok update --check` reported installed **1.0.70** and `latestVersion` **1.0.104** (stable channel). Official [x.ai/changelog/build](https://x.ai/changelog/build) lists Latest **2.0.9** (2026-12-03), a major/unified-channel change. This gateway still targets Grok Build **1.0**. 2.0 was not installed. Deep compatibility of this gateway against those CLIs was not smoke-tested (未有數據).
 
 ```bash
 curl -fsSL https://x.ai/cli/install.sh | bash
@@ -802,6 +802,18 @@ The changelog rule and the full steps are in [CONTRIBUTING.md](./CONTRIBUTING.md
 
 Only the latest three versions are listed here. Older releases are in [CHANGELOG.md](./CHANGELOG.md).
 
+### 1.7.13 — 2026-12-06
+
+#### Security
+
+- Pin transitive `cross-spawn` **7.0.6 → 7.1.2** (GHSA-ghv9-86vm-4v8m, GHSA-m6qr-m48x-3xhh, GHSA-w3gc-668g-rf8f; Windows command injection). Did not jump execa (HOLD 5.1.1).
+- Vendor Admin DOMPurify **3.5.0 → 3.5.1** (bugfix/hardening; not a new GHSA). Chat markdown still uses string input and `USE_PROFILES: { html: true }`. Did not jump to DOMPurify 4.
+
+#### Internal/CI
+
+- Grok Build installed `1.0.70`. `grok update --check` reports latestVersion `1.0.104` (stable). Official [x.ai/changelog/build](https://x.ai/changelog/build) lists Latest **2.0.9** (2026-12-03), a major/unified-channel change. Notes files through 2.0.14 and 1.0.105. 2.0 was not installed. Gateway still targets 1.0 (`streaming-json`, not 2.0 `stream-json`). Deep behavioral compatibility was not smoke-tested: 未有數據.
+- Production Node floor unchanged: **≥22.23.5 / ≥24.22.3 / ≥26.13.1**. As of 2026-12-06 current builds are 22.23.5, 24.23.0, 26.14.0 (24/26 current are not security releases). `engines` stays `>=20`.
+
 ### 1.7.12 — 2026-11-29
 
 #### Fixes
@@ -830,23 +842,6 @@ Only the latest three versions are listed here. Older releases are in [CHANGELOG
 #### Internal/CI
 
 - Grok Build installed `1.0.70`. `grok update --check` reports latestVersion `1.0.92`; official [x.ai/changelog/build](https://x.ai/changelog/build) lists Latest **v1.0.89**. Notes files through 1.0.93 (including 1.0.92 dated 2026-11-19) exist. 1.0.92 was not installed. Deep behavioral compatibility was not smoke-tested: 未有數據.
-
-### 1.7.10 — 2026-11-15
-
-#### Security
-
-- Locked Vite **6.4.5 → 6.4.6** (GHSA-p4f5-76q4-ffq7, Critical RCE on an exposed Vite **dev** server). Production Admin is the built static bundle; `dev:admin` still needed the patch.
-- Vendor Admin DOMPurify **3.4.17 → 3.4.18** (official minified 3.4.18). 3.4.17 is inside GHSA-qm7q-q8h9-jg8q (Moderate, `SAFE_FOR_TEMPLATES` reparse bypass) plus a hook allow-list leak. Chat markdown still uses `USE_PROFILES: { html: true }`.
-- Production Node: **22.23.5+**, **24.22.3+**, or **26.13.1+** after the 2026-11-11 Node security releases (CVE-2026-123863, CVE-2026-123864, and siblings). `engines` stays `>=20`.
-
-#### Dependency upgrades
-
-- `typescript-eslint` 8.72.1 → **8.72.2** (matching `@typescript-eslint/*`). Plugin bugfixes only.
-
-#### Internal/CI
-
-- CI stays on Node 22 with `check-latest: true`; comment tracks `>=22.23.5`. Release workflow stays on Node 24.
-- Grok Build installed `1.0.70`. `grok update --check` reports latestVersion `1.0.77`; official [x.ai/changelog/build](https://x.ai/changelog/build) now lists Latest **v1.0.77**. Notes files through 1.0.87 (including 1.0.85 dated 2026-11-13) are not the live stable. 1.0.77 was not installed. Deep behavioral compatibility was not smoke-tested: 未有數據.
 
 [Full changelog](./CHANGELOG.md)
 
