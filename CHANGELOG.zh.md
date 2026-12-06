@@ -10,6 +10,18 @@
 
 條目來自 git 歷史、標籤，以及 [GitHub Releases](https://github.com/yanshekki/Grok-Cli-to-OpenAI-compatible/releases)。`package.json` 有過、但未曾發佈到 npm 的版本會註明。npm 日期是登錄庫發佈時間（香港時間，UTC+8）。沒有把 commit 說明改寫成 commit 本身沒有的說法。
 
+## [1.7.13] - 2026-12-06
+
+### 安全
+
+- 以 `overrides` 鎖定傳遞依賴 `cross-spawn` **7.0.6 → 7.1.2**（eslint 9、execa 5.1.1、glob／`foreground-child`）。7.0.6 落在 GHSA-ghv9-86vm-4v8m 與 GHSA-m6qr-m48x-3xhh（Critical，Windows 命令／參數注入；7.1.0 已修）以及 GHSA-w3gc-668g-rf8f（Critical，命令不是單純程式名或路徑時的 Windows 命令注入；7.1.1 已修）範圍內。7.x 最新是 7.1.2。沒有跳 execa（HOLD 5.1.1）或 cross-spawn 8。
+- Admin 內嵌的 DOMPurify 由 **3.5.0** 升到 **3.5.1**（`public/admin/vendor/purify.min.js`，官方 `dompurify@3.5.1` minified build，與 GitHub release asset 相同；`public/admin/index.html` 版本註解）。這是 bugfix／加固，不是新的 GHSA。GHSA-hrxw-jjj6-2g2j 仍由 3.5.0 修補（受影響範圍 `< 3.5.0`）。3.5.1：`WHOLE_DOCUMENT` 不再丟掉只含文字與註解的 `body`；當 `body`／`html` DOM 根節點被禁止或視為風險時，`sanitize()` 不再丟例外（改為回傳已消毒內容，與字串輸入相同）；`WHOLE_DOCUMENT` 在字串輸入且 `html` 被禁止時不再丟例外；`RETURN_DOM`／`RETURN_DOM_FRAGMENT` 的 TypeScript 回傳型別包含 `null`；加強 `IN_PLACE` 對 `<selectedcontent>` 的處理；HTML 命名空間以外、名稱為 `BODY`／`HTML` 的 DOM 節點不再當作 walk root。對話 markdown 仍用 **字串** 輸入與 `USE_PROFILES: { html: true }` 消毒（不是 `SAFE_FOR_TEMPLATES`、`IN_PLACE`、`WHOLE_DOCUMENT`、`RETURN_DOM`，沒有 hook／custom-element handling）。呼叫點把 `sanitize` 標成回傳 `string`，因此新的 `| null` `RETURN_DOM` 型別不適用。測試套件核對 3.5.1 檔頭與 Admin 呼叫點。對此內嵌檔做過一次性 jsdom 檢查：html profile 會去掉 `<script>`／`onerror`；`SAFE_FOR_TEMPLATES` 巢狀 `<form>` 再解析後沒有 `{{` 文字節點；字串 `USE_PROFILES.html` 不丟例外；`WHOLE_DOCUMENT` 加上禁止 `html` 不再丟例外。happy-dom 15（測試 DOM，HOLD）無法承載 sanitizer。沒有跳到 DOMPurify 4／`isomorphic-dompurify` 4。
+
+### 內部／CI
+
+- 本機 Grok Build 檢查：`grok update --check --json` 回報 `currentVersion` 1.0.70、`latestVersion` 1.0.104、`updateAvailable` true、channel stable。官方 [x.ai/changelog/build](https://x.ai/changelog/build) 列 Latest **2.0.9** · 2026-12-03——這是 major／unified-channel 變更（`grok update --channel unified`），不是 1.0.x 修補。notes 檔去到 [2.0.14.external.md](https://x.ai/cli/changelogs/2.0.14.external.md)（2026-12-05）與 [1.0.105.external.md](https://x.ai/cli/changelogs/1.0.105.external.md)（2026-12-05）；notes 可以比 live Latest／`grok update --check` 更前。沒有安裝 2.0；沒有執行 `grok update --channel unified`；沒有安裝 1.0.104。本 gateway 仍對準 Grok Build **1.0**：發出 `-p <prompt>` 然後 flags，或 `--prompt-file`／`--prompt-json`；`--output-format streaming-json`（1.0.70 接受 `plain`／`json`／`streaming-json`／`streaming-messages-json`；`stream-json` 無效）。`grok <flag> --version` 仍接受 `--no-auto-update`、`--no-ask-user`、`--no-memory`、`--experimental-memory`、`--verbatim`、`--disable-web-search`、`--no-subagents`、`--no-plan`、`--resume`。`--best-of-n` 同 `--check` 仍是未預期參數。`sessions delete` 與 `inspect --json` 仍在 `--help`。2.0 列為 HOLD／後續跟進。沒有做 gateway 對 1.0.70、1.0.104 或 2.0 的行為煙測：未有數據。
+- 生產環境 Node 下限不變：**≥22.23.5／≥24.22.3／≥26.13.1**。截至 2026-12-06，nodejs.org 目前版本是 **22.23.5**（安全版，2026-11-11）、**24.23.0**（LTS，2026-11-30，不是安全版）、**26.14.0**（LTS，2026-11-30，不是安全版）。2026-11-11 之後沒有更新的 22/24/26 安全版本（nodejs.org 列了 2026-12-09 的安全發佈頁，但尚未發佈）。`engines` 仍是 `>=20`。CI 仍用 Node 22 並設 `check-latest: true`；發佈工作流程仍用 Node 24。`actions/checkout@v7`／`actions/setup-node@v7` 仍浮動；最新標籤 **v7.0.1**／**v7.2.0**。沒有 major bump。Admin fixtures 改為 1.7.13；Admin bundle 已重建。Omni 1.0.9 的佇列排空已在 main（1.7.12）；Omni 1.0.10 沒有更多要移植的共用核心 OTP／Admin／佇列／API 金鑰／DDoS 修正。
+
 ## [1.7.12] - 2026-11-29
 
 ### 修正

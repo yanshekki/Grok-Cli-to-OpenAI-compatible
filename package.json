@@ -1,6 +1,6 @@
 {
   "name": "grok-cli-to-openai-compatible",
-  "version": "1.7.12",
+  "version": "1.7.13",
   "description": "OpenAI-compatible API gateway for Grok CLI — with Admin panel, safe mode, and gctoac CLI",
   "keywords": [
     "grok",
@@ -113,6 +113,7 @@
   },
   "overrides": {
     "body-parser": "1.20.9",
+    "cross-spawn": "7.1.2",
     "qs": "6.17.1"
   }
 }
