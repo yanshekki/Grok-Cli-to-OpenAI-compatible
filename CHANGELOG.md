@@ -10,6 +10,17 @@ Categories: **New features**, **Improvements**, **Fixes**, **Security**, **Depen
 
 Entries come from git history, tags, and [GitHub Releases](https://github.com/yanshekki/Grok-Cli-to-OpenAI-compatible/releases). A version that appears in `package.json` history but was never published to npm is marked. npm dates are the registry publish time in Hong Kong (UTC+8). Commit subjects are not rewritten into claims the commits do not make.
 
+## [1.7.14] - 2026-12-07
+
+### Improvements
+
+- Add a prominent sunset notice at the top of `README.md`, `README-ZH.md`, and `CONTRIBUTING.md`: this project is no longer maintained. Switch to **YSK Omni** (`ysk-omni`) — [GitHub](https://github.com/yanshekki/ysk-omni), [npm `ysk-omni`](https://www.npmjs.com/package/ysk-omni), [product page](https://ysk.hk/products/ysk-omni).
+- `package.json` `description` still names this Grok CLI gateway and now starts with `UNMAINTAINED — switch to YSK Omni (ysk-omni)`.
+
+### Internal/CI
+
+- Docs-patch version **1.7.13 → 1.7.14**. Admin fixtures updated. No runtime, CI, or dependency changes.
+
 ## [1.7.13] - 2026-12-06
 
 ### Security
