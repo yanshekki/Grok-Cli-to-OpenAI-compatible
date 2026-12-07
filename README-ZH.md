@@ -1,5 +1,13 @@
 # Grok CLI → OpenAI 相容 Gateway
 
+> **本專案已停止維護。**
+>
+> 請改用 **YSK Omni**（`ysk-omni`）：
+>
+> - GitHub：[yanshekki/ysk-omni](https://github.com/yanshekki/ysk-omni)
+> - npm：[`ysk-omni`](https://www.npmjs.com/package/ysk-omni)
+> - 產品頁：[ysk.hk/products/ysk-omni](https://ysk.hk/products/ysk-omni)
+
 [![CI](https://github.com/yanshekki/Grok-Cli-to-OpenAI-compatible/actions/workflows/ci.yml/badge.svg)](https://github.com/yanshekki/Grok-Cli-to-OpenAI-compatible/actions/workflows/ci.yml)
 [![npm](https://img.shields.io/npm/v/grok-cli-to-openai-compatible.svg)](https://www.npmjs.com/package/grok-cli-to-openai-compatible)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
@@ -8,7 +16,7 @@
 
 **語言：** [English](./README.md) · 中文
 
-**產品頁：** [ysk.hk/products/gctoac](https://ysk.hk/products/gctoac) · EN：[ysk.hk/en/products/gctoac](https://ysk.hk/en/products/gctoac)
+**產品頁：** 後繼 **[YSK Omni](https://ysk.hk/products/ysk-omni)** · 本套件（已停止維護）：[ysk.hk/products/gctoac](https://ysk.hk/products/gctoac) · EN：[ysk.hk/en/products/gctoac](https://ysk.hk/en/products/gctoac)
 
 將本機 **[Grok CLI](https://x.ai)**（`grok -p` headless）包裝成可上線的 **OpenAI 相容 HTTP API**。
 
@@ -739,6 +747,17 @@ gctoac setup|start|status|stop|doctor|logs|update
 
 這裡只列最近三個版本。較舊的版本在 [CHANGELOG.zh.md](./CHANGELOG.zh.md)。
 
+### 1.7.14 — 2026-12-07
+
+#### 改進
+
+- 加上停止維護公告：本專案已停止維護。請改用 **YSK Omni**（`ysk-omni`）——[GitHub](https://github.com/yanshekki/ysk-omni)、[npm `ysk-omni`](https://www.npmjs.com/package/ysk-omni)、[產品頁](https://ysk.hk/products/ysk-omni)。
+- `package.json` 的 `description` 仍說明本 Grok CLI gateway，並以 `UNMAINTAINED — switch to YSK Omni (ysk-omni)` 開頭。
+
+#### 內部／CI
+
+- 文件修補版本 **1.7.13 → 1.7.14**。Admin fixtures 已更新。沒有改 runtime、CI 或依賴。
+
 ### 1.7.13 — 2026-12-06
 
 #### 安全
@@ -770,16 +789,6 @@ gctoac setup|start|status|stop|doctor|logs|update
 
 - Grok Build 已安裝 **1.0.70**。`grok update --check` 回報 `latestVersion` **1.0.92**；官方 [x.ai/changelog/build](https://x.ai/changelog/build) 列 Latest **v1.0.92**。1.0.91 的 `-p`（flags 在後／單獨讀 stdin）不需要改 gateway 參數順序（已是 `-p <prompt>` 然後 flags，或 `--prompt-file`／`--prompt-json`）。本機沒有安裝 1.0.92。沒有做行為煙測：未有數據。
 
-### 1.7.11 — 2026-11-22
-
-#### 依賴升級
-
-- `typescript-eslint` 8.72.2 → **8.73.0**（對應的 `@typescript-eslint/*` 一併更新）。新規則 `no-unsafe-class-instance-assignment` 在 `strict-type-checked`，不是本 repo 的 `recommended`。TypeScript 7.1 experimental parser backend 未啟用。
-
-#### 內部／CI
-
-- Grok Build 已安裝 **1.0.70**。`grok update --check` 回報 `latestVersion` **1.0.92**；官方 [x.ai/changelog/build](https://x.ai/changelog/build) 列 Latest **v1.0.89**。notes 檔去到 1.0.93（包括日期為 2026-11-19 的 1.0.92）。本機沒有安裝 1.0.92。沒有做行為煙測：未有數據。
-
 [完整更新日誌](./CHANGELOG.zh.md)
 
 ---
@@ -803,7 +812,7 @@ gctoac setup|start|status|stop|doctor|logs|update
 
 **Ki (yanshekki)** — 全端工程師、量化交易者，[YSK Limited](https://ysk.hk/) 創辦人。
 
-🌐 [linktr.ee/yanshekki](https://linktr.ee/yanshekki) · 📄 [產品頁](https://ysk.hk/products/gctoac) · 🏢 [ysk.hk](https://ysk.hk/)
+🌐 [linktr.ee/yanshekki](https://linktr.ee/yanshekki) · 📄 [YSK Omni](https://ysk.hk/products/ysk-omni) · 🏢 [ysk.hk](https://ysk.hk/)
 
 ### ☕ 支持 / 打賞
 

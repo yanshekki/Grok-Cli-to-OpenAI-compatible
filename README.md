@@ -1,5 +1,13 @@
 # Grok CLI → OpenAI-Compatible Gateway
 
+> **This project is no longer maintained.**
+>
+> Switch to **YSK Omni** (`ysk-omni`):
+>
+> - GitHub: [yanshekki/ysk-omni](https://github.com/yanshekki/ysk-omni)
+> - npm: [`ysk-omni`](https://www.npmjs.com/package/ysk-omni)
+> - Product page: [ysk.hk/products/ysk-omni](https://ysk.hk/products/ysk-omni)
+
 [![CI](https://github.com/yanshekki/Grok-Cli-to-OpenAI-compatible/actions/workflows/ci.yml/badge.svg)](https://github.com/yanshekki/Grok-Cli-to-OpenAI-compatible/actions/workflows/ci.yml)
 [![npm](https://img.shields.io/npm/v/grok-cli-to-openai-compatible.svg)](https://www.npmjs.com/package/grok-cli-to-openai-compatible)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
@@ -8,7 +16,7 @@
 
 **Languages:** English · [中文](./README-ZH.md)
 
-**Product page:** [ysk.hk/products/gctoac](https://ysk.hk/products/gctoac) · EN: [ysk.hk/en/products/gctoac](https://ysk.hk/en/products/gctoac)
+**Product page:** successor **[YSK Omni](https://ysk.hk/products/ysk-omni)** · this package (unmaintained): [ysk.hk/products/gctoac](https://ysk.hk/products/gctoac) · EN: [ysk.hk/en/products/gctoac](https://ysk.hk/en/products/gctoac)
 
 Production OpenAI-compatible HTTP gateway for local **[Grok CLI](https://x.ai)** (`grok -p`).
 
@@ -802,6 +810,17 @@ The changelog rule and the full steps are in [CONTRIBUTING.md](./CONTRIBUTING.md
 
 Only the latest three versions are listed here. Older releases are in [CHANGELOG.md](./CHANGELOG.md).
 
+### 1.7.14 — 2026-12-07
+
+#### Improvements
+
+- Add a sunset notice: this project is no longer maintained. Switch to **YSK Omni** (`ysk-omni`) — [GitHub](https://github.com/yanshekki/ysk-omni), [npm `ysk-omni`](https://www.npmjs.com/package/ysk-omni), [product page](https://ysk.hk/products/ysk-omni).
+- `package.json` `description` still names this Grok CLI gateway and now starts with `UNMAINTAINED — switch to YSK Omni (ysk-omni)`.
+
+#### Internal/CI
+
+- Docs-patch version **1.7.13 → 1.7.14**. Admin fixtures updated. No runtime, CI, or dependency changes.
+
 ### 1.7.13 — 2026-12-06
 
 #### Security
@@ -833,16 +852,6 @@ Only the latest three versions are listed here. Older releases are in [CHANGELOG
 
 - Grok Build installed `1.0.70`. `grok update --check` reports latestVersion `1.0.92`; official [x.ai/changelog/build](https://x.ai/changelog/build) lists Latest **v1.0.92**. 1.0.91 `-p` flags-after / bare-stdin does not require a gateway arg-order change (already `-p <prompt>` then flags, or `--prompt-file` / `--prompt-json`). 1.0.92 was not installed. Deep behavioral compatibility was not smoke-tested: 未有數據.
 
-### 1.7.11 — 2026-11-22
-
-#### Dependency upgrades
-
-- `typescript-eslint` 8.72.2 → **8.73.0** (matching `@typescript-eslint/*`). New rule `no-unsafe-class-instance-assignment` is on `strict-type-checked`, not this repo’s `recommended`. Experimental TypeScript 7.1 parser backend is not enabled.
-
-#### Internal/CI
-
-- Grok Build installed `1.0.70`. `grok update --check` reports latestVersion `1.0.92`; official [x.ai/changelog/build](https://x.ai/changelog/build) lists Latest **v1.0.89**. Notes files through 1.0.93 (including 1.0.92 dated 2026-11-19) exist. 1.0.92 was not installed. Deep behavioral compatibility was not smoke-tested: 未有數據.
-
 [Full changelog](./CHANGELOG.md)
 
 ---
@@ -866,7 +875,7 @@ Only the latest three versions are listed here. Older releases are in [CHANGELOG
 
 **Ki (yanshekki)** — Full-stack developer, quant trader, founder of [YSK Limited](https://ysk.hk/).
 
-🌐 [linktr.ee/yanshekki](https://linktr.ee/yanshekki) · 📄 [Product page](https://ysk.hk/products/gctoac) · 🏢 [ysk.hk](https://ysk.hk/)
+🌐 [linktr.ee/yanshekki](https://linktr.ee/yanshekki) · 📄 [YSK Omni](https://ysk.hk/products/ysk-omni) · 🏢 [ysk.hk](https://ysk.hk/)
 
 ### ☕ Support / Donate
 

@@ -10,6 +10,17 @@
 
 條目來自 git 歷史、標籤，以及 [GitHub Releases](https://github.com/yanshekki/Grok-Cli-to-OpenAI-compatible/releases)。`package.json` 有過、但未曾發佈到 npm 的版本會註明。npm 日期是登錄庫發佈時間（香港時間，UTC+8）。沒有把 commit 說明改寫成 commit 本身沒有的說法。
 
+## [1.7.14] - 2026-12-07
+
+### 改進
+
+- 在 `README.md`、`README-ZH.md` 與 `CONTRIBUTING.md` 頂部加上停止維護公告：本專案已停止維護。請改用 **YSK Omni**（`ysk-omni`）——[GitHub](https://github.com/yanshekki/ysk-omni)、[npm `ysk-omni`](https://www.npmjs.com/package/ysk-omni)、[產品頁](https://ysk.hk/products/ysk-omni)。
+- `package.json` 的 `description` 仍說明本 Grok CLI gateway，並以 `UNMAINTAINED — switch to YSK Omni (ysk-omni)` 開頭。
+
+### 內部／CI
+
+- 文件修補版本 **1.7.13 → 1.7.14**。Admin fixtures 已更新。沒有改 runtime、CI 或依賴。
+
 ## [1.7.13] - 2026-12-06
 
 ### 安全

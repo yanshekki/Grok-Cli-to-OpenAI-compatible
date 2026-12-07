@@ -1,5 +1,7 @@
 # Contributing
 
+> **This project is no longer maintained.** New work belongs in **YSK Omni** (`ysk-omni`): [GitHub](https://github.com/yanshekki/ysk-omni) · [npm `ysk-omni`](https://www.npmjs.com/package/ysk-omni) · [product page](https://ysk.hk/products/ysk-omni). The changelog and release notes below remain for the one-time sunset docs patch.
+
 ## Changelog
 
 This rule applies to every release.

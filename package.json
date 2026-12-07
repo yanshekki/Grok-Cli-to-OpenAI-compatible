@@ -1,7 +1,7 @@
 {
   "name": "grok-cli-to-openai-compatible",
-  "version": "1.7.13",
-  "description": "OpenAI-compatible API gateway for Grok CLI — with Admin panel, safe mode, and gctoac CLI",
+  "version": "1.7.14",
+  "description": "UNMAINTAINED — switch to YSK Omni (ysk-omni). OpenAI-compatible API gateway for Grok CLI — with Admin panel, safe mode, and gctoac CLI",
   "keywords": [
     "grok",
     "xai",
